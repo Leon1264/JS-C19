@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div{
+            height: 100px;
+            width: 300px;
+            background-color: lightblue;
+            border:2px solid black;
+            font-size: xx-large;
+        }
+            
+    </style>
+</head>
+<body>
+    <script>
+        
+    window.onload=function(){
+        var s = 0
+        var ms = 0
+        var appendMs = document.getElementById("miliseconds")
+        var appendS = document.getElementById("seconds")
+        var btnStart = document.getElementById("btn-start")
+        var btnStop = document.getElementById("btn-stop")
+        var btnReset = document.getElementById("btn-reset")
+        var interval 
+        btnStart.onclick = function(){
+            clearInterval(interval)
+            interval = setInterval(startTimer,10)
+        }
+        btnStop.onclick = function(){
+            clearInterval(interval)
+        }
+        btnReset.onclick = function(){
+            ms = "00"
+            s = "00"
+            appendMs.innerHTML = ms
+            appendS.innerHTML = s
+        }
+        function startTimer(){
+            ms++;
+            if (ms<=9){
+                appendMs.innerHTML = "0"+ms
+            }
+            if(ms>9){
+                appendMs.innerHTML = ms
+            }
+            if (ms>99){
+                s++
+                appendS.innerHTML = "0"+s
+                ms=0
+                appendMs.innerHTML="0"+0
+            }
+            if (s>9){
+                appendS.innerHTML =s
+            }
+        }
+    }
+    
+    
+
+   
+        
+        
+    
+
+    </script>
+    <center><h1>Stopwatch</h1>
+    <div id="div1">
+        <br>
+        <p><span id="seconds">00</span>:<span id="miliseconds">00</span></p>
+        <button id="btn-start">Start</button>
+        <button id="btn-stop">Stop</button>
+        <button  id="btn-reset">Reset</button>
+        
+    </div>
+    </center>
+</body>
+</html>
